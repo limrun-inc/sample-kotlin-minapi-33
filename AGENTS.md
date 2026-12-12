@@ -1,6 +1,6 @@
 # AGENTS
 
-For testing the app, always use the `lim` CLI which provides remtoe Android Emulator
+For testing the app, always use the `lim` CLI which provides remote Android Emulator
 through `adb` tunnel.
 
 Install `lim`:
@@ -9,6 +9,23 @@ npm install -g lim
 ```
 
 Ensure `LIM_API_KEY` exists either as environment variable or in `.env` files.
+
+## Build and run with Limrun
+
+Build and run this app with the `lim` CLI, not a local Gradle build, Android Studio, or a
+local emulator. The application ID is `com.limrun.samplekotlin33`.
+
+Build the debug APK on a remote Gradle sandbox, create an emulator, and attach it so each
+build installs and launches there:
+
+```bash
+lim gradle build .
+lim android create
+lim gradle attach-emulator <android-instance-id>
+```
+
+`lim android create` prints the instance ID. Delete the emulator when you finish, with
+`lim android delete <android-instance-id>`.
 
 ## Development flow
 
